@@ -282,15 +282,15 @@ def live_rider_flow(name):
 
             index = int(choice) - 1
             rides = state["rides"]
-            
+
             if 0 <= index < len(rides):
                 ride = rides[index]
                 if take_ride(ride["id"], name):
                     stop_event.set()
-                    rider_trip_prompt(ride)                                                   
+                    rider_trip_prompt(ride)
                     return ride
                 print("[INVALID] : Ride was already taken")
-            else: 
+            else:
                 print("[INVALID] : Ride not in the list.")
                 print("Enter a ride number: ", end = "", flush = True)
 
@@ -303,42 +303,41 @@ def live_rider_flow(name):
 def pabakal_flow(grocery_stock, receipt_data, total):
     while True: 
         item_code = input("\nWhat do you want to buy ma'am/sir? (input done if done) ").title().strip()
-        if item_code == "Done": 
-            if len(receipt_data) == 0: 
+        if item_code == "Done":
+            if len(receipt_data) == 0:
                 print("I don't appreciate window shoppers....")
-                return None, None 
+                return None, None
             else:
                 print("\nYour total balance is %.2fPHP" % total)
                 return total, receipt_data
 
-        if item_code not in grocery_stock: 
+        if item_code not in grocery_stock:
             print("[ERROR]: Invalid Code")
             continue
-        item = grocery_stock[item_code] 
-        item_details = item[0] 
-        if item[1] == 0: 
+        item = grocery_stock[item_code]
+        item_details = item[0]
+        if item[1] == 0:
             print("[ERROR]: %s is Out of Stock" % item_details[0])
             continue
 
         amount = input("How much %s do you want to buy? " % item_details[0]) 
         try:
-            amount = int(amount) 
-            if amount <= 0: 
+            amount = int(amount)
+            if amount <= 0:
                 print("[ERROR]: Must be above Zero")
                 continue
-            cost = bakal.buy_item(amount, item, item_details) 
-        except ValueError: 
+            cost = bakal.buy_item(amount, item, item_details)
+        except ValueError:
             print("[ERROR] Must input Integer")
             continue
 
-        if cost != 0: 
+        if cost != 0:
             bakal.stock_print(grocery_stock) 
             total = bakal.receipt_update(amount, cost, item_details, receipt_data, total) 
             time.sleep(3) 
             bakal.receipt_printer(receipt_data, total)
 
 # =======================================================================================================================================================================================================
-
 def user_flow(name, role):
     print("======= Welcome to UPVia =======")
     if role == "rider":
@@ -382,7 +381,7 @@ def user_flow(name, role):
             records[id] = bakal_order
         save_DB(REQUESTS, records)
         wait_flow(str(id))
-            
+
 
 name, role = accounts_database(ACCOUNTS)
 user_flow(name, role)
